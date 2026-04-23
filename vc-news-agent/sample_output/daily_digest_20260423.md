@@ -73,11 +73,11 @@
 
 📎 [阅读原文](https://syncedreview.com/2025/04/11/deepseek-signals-next-gen-r2-model-unveils-novel-approach-to-scaling-inference-with-spct/) | 🏷️ SyncedReview | ⭐ 质量分 7.0
 
-**12. One town’s scheme to get rid of its geese**
+**12. The Download: introducing the Nature issue**
 
-核心观点：“Pull over!” I order my brother one sunny February afternoon. Our target is in sight: a gaggle of Ca...
+核心观点：This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of ...
 
-📎 [阅读原文](https://www.technologyreview.com/2026/04/22/1135430/california-town-scheme-get-rid-geese/) | 🏷️ MIT_Technology_Review | ⭐ 质量分 6.5
+📎 [阅读原文](https://www.technologyreview.com/2026/04/23/1136346/the-download-introducing-nature-issue/) | 🏷️ MIT_Technology_Review | ⭐ 质量分 6.5
 
 ---
 
@@ -86,4 +86,4 @@
 - 回复 `有用 [序号]` 标记有价值的内容，系统会学习你的偏好
 - 回复 `不想看 [序号]` 过滤同类内容
 
-*简报生成时间：20:10*
+*简报生成时间：20:57*
