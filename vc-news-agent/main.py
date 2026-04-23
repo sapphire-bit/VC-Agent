@@ -35,10 +35,16 @@ logger = logging.getLogger("VC-News-Agent")
 
 
 def load_config(path: str = "config.yaml") -> dict:
-    """加载配置文件"""
+    """加载配置文件（支持从脚本所在目录查找）"""
     if not os.path.exists(path):
-        logger.error(f"配置文件不存在: {path}")
-        sys.exit(1)
+        # 如果当前目录找不到，尝试从脚本所在目录找
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        alt_path = os.path.join(script_dir, path)
+        if os.path.exists(alt_path):
+            path = alt_path
+        else:
+            logger.error(f"配置文件不存在: {path}")
+            sys.exit(1)
 
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)

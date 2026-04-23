@@ -77,9 +77,9 @@ filters:
 
 # LLM 配置
 llm:
-  provider: "gemini"  # 可选: gemini, openai, anthropic, deepseek
-  api_key: ""         # 留空则自动降级为规则摘要模式
-  model: "gemini-1.5-flash"
+  provider: "deepseek"  # 可选: gemini, openai, anthropic, deepseek
+  api_key: "api"         # 留空则自动降级为规则摘要模式
+  model: "deepseek"
   base_url: ""        # 自定义 API 地址（如使用代理）
   max_tokens: 2048
   temperature: 0.3
