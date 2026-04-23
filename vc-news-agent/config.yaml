@@ -1,0 +1,107 @@
+# VC 信息聚合 Agent 配置文件
+
+# 关注领域
+topics:
+  - AI
+  - 芯片
+  - 机器人
+
+# 数据采集配置
+collectors:
+  rss:
+    enabled: true
+    feeds:
+      - name: "TechCrunch"
+        url: "https://techcrunch.com/feed/"
+        categories: ["AI", "芯片", "机器人"]
+      - name: "TheVerge_AI"
+        url: "https://www.theverge.com/ai-artificial-intelligence/rss/index.xml"
+        categories: ["AI"]
+      - name: "SyncedReview"
+        url: "https://syncedreview.com/feed/"
+        categories: ["AI", "芯片", "机器人"]
+      - name: "MIT_Technology_Review"
+        url: "https://www.technologyreview.com/feed/"
+        categories: ["AI", "芯片", "机器人"]
+    max_items_per_feed: 10
+    request_timeout: 30
+
+  twitter:
+    enabled: false
+    bearer_token: ""
+    watchlist: []
+    max_items: 20
+
+  youtube:
+    enabled: false
+    api_key: ""
+    channel_ids: []
+    max_items: 10
+
+  wechat:
+    enabled: false
+    # 公众号采集需配合 RSSHub 或第三方服务
+    rsshub_endpoint: ""
+    accounts: []
+
+# 内容过滤配置
+filters:
+  min_content_length: 80
+  max_content_length: 20000
+  blocked_keywords:
+    - "广告"
+    - "招聘"
+    - "课程推广"
+    - "限时优惠"
+    - "点击领取"
+    - "扫码进群"
+    - "论文下载"
+    - "双十一"
+    - "618"
+  required_keywords:
+    - "AI"
+    - "人工智能"
+    - "芯片"
+    - "半导体"
+    - "机器人"
+    - "robotics"
+    - "machine learning"
+    - "deep learning"
+    - "LLM"
+    - "大模型"
+    - "GPU"
+    - "NVIDIA"
+    - "自动驾驶"
+    - "人形机器人"
+  llm_quality_threshold: 6.5
+
+# LLM 配置
+llm:
+  provider: "gemini"  # 可选: gemini, openai, anthropic, deepseek
+  api_key: ""         # 留空则自动降级为规则摘要模式
+  model: "gemini-1.5-flash"
+  base_url: ""        # 自定义 API 地址（如使用代理）
+  max_tokens: 2048
+  temperature: 0.3
+
+# 简报配置
+digest:
+  max_items: 12
+  max_chars_per_summary: 120
+  output_format: "markdown"  # markdown 或 html
+  categories_order:
+    - "AI"
+    - "芯片"
+    - "机器人"
+
+# 飞书推送配置
+lark:
+  enabled: false
+  webhook_url: ""
+  secret: ""  # 可选签名密钥
+  at_user_ids: []
+
+# 反馈与学习
+feedback:
+  db_path: "data/feedback.db"
+  min_feedback_for_learning: 5

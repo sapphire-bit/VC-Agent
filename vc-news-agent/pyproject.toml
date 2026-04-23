@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vc-news-agent"
+version = "0.1.0"
+description = "VC 信息聚合 Agent - 每日科技投资简报生成系统"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "feedparser>=6.0.11",
+    "requests>=2.31.0",
+    "pyyaml>=6.0.1",
+    "apscheduler>=3.10.4",
+    "python-dateutil>=2.8.2",
+    "simhash>=2.1.2",
+    "jinja2>=3.1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
